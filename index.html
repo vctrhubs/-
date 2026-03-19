@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خرائط قوقل للأعمال | احصل على عملاء يوميًا</title>
+<style>
+  /* ===== FONTS ===== */
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+  /* ===== VARIABLES ===== */
+  :root {
+    --navy: #0B1F3A;
+    --navy-mid: #132D52;
+    --navy-light: #1A3D6E;
+    --gold: #C8973A;
+    --gold-light: #E8B55A;
+    --blue-accent: #2D7DD2;
+    --blue-bright: #4A9AE8;
+    --white: #FFFFFF;
+    --off-white: #F7F9FC;
+    --gray-light: #EEF2F7;
+    --gray-mid: #8A9BB0;
+    --gray-dark: #4A5568;
+    --text-main: #1A2A3A;
+    --text-sub: #5A6A7A;
+    --success: #10B981;
+    --radius: 16px;
+    --radius-sm: 8px;
+    --shadow: 0 8px 40px rgba(11,31,58,0.10);
+    --shadow-lg: 0 20px 60px rgba(11,31,58,0.15);
+  }
+
+  /* ===== RESET ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: var(--white);
+    color: var(--text-main);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ===== UTILITIES ===== */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 90px 0; }
+  .section-alt { background: var(--off-white); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,151,58,0.12); color: var(--gold);
+    border: 1px solid rgba(200,151,58,0.3);
+    padding: 6px 16px; border-radius: 50px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+    margin-bottom: 18px;
+  }
+  .section-title {
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 900; color: var(--navy);
+    line-height: 1.3; margin-bottom: 14px;
+  }
+  .section-sub {
+    font-size: 17px; color: var(--text-sub);
+    max-width: 600px; margin: 0 auto 50px;
+  }
+  .text-center { text-align: center; }
+  .highlight { color: var(--gold); }
+  .gold-line {
+    width: 60px; height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px; margin: 16px auto 0;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 999;
+    padding: 16px 0;
+    background: rgba(11,31,58,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,151,58,0.15);
+    transition: all 0.3s ease;
+  }
+  nav .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--white); font-weight: 900; font-size: 18px; text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 38px; height: 38px; background: var(--gold);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  }
+  .nav-cta {
+    background: var(--gold); color: var(--navy);
+    padding: 10px 22px; border-radius: 50px;
+    font-weight: 700; font-size: 14px; text-decoration: none;
+    transition: all 0.3s; border: none; cursor: pointer;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #0D2545 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden; padding-top: 100px; padding-bottom: 60px;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(200,151,58,0.5) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(200,151,58,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(45,125,210,0.2) 0%, transparent 70%);
+    top: -100px; left: -100px;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero-glow-2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(200,151,58,0.15) 0%, transparent 70%);
+    bottom: -50px; right: -50px;
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+  .hero-content { position: relative; z-index: 2; text-align: center; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,151,58,0.15); color: var(--gold-light);
+    border: 1px solid rgba(200,151,58,0.35);
+    padding: 8px 20px; border-radius: 50px;
+    font-size: 14px; font-weight: 600;
+    margin-bottom: 28px;
+    animation: fadeInDown 0.8s ease both;
+  }
+  .hero-title {
+    font-size: clamp(24px, 4.5vw, 52px);
+    font-weight: 900; color: var(--white);
+    line-height: 1.35; margin-bottom: 20px;
+    animation: fadeInUp 0.9s ease 0.1s both;
+  }
+  .hero-title span { color: var(--gold-light); }
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 19px); color: rgba(255,255,255,0.7);
+    max-width: 580px; margin: 0 auto 40px;
+    animation: fadeInUp 1s ease 0.2s both;
+  }
+  .hero-btns {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+    animation: fadeInUp 1s ease 0.35s both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy); padding: 16px 32px;
+    border-radius: 50px; font-weight: 800; font-size: 16px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s; box-shadow: 0 8px 30px rgba(200,151,58,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(200,151,58,0.5); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: var(--white);
+    padding: 16px 32px; border-radius: 50px;
+    font-weight: 700; font-size: 16px;
+    text-decoration: none; border: 2px solid rgba(255,255,255,0.3);
+    transition: all 0.3s; cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+  .hero-stats {
+    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+    margin-top: 60px;
+    animation: fadeInUp 1s ease 0.5s both;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-size: 32px; font-weight: 900; color: var(--gold-light); }
+  .hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+  .hero-divider {
+    width: 1px; background: rgba(255,255,255,0.15);
+    height: 50px; align-self: center;
+  }
+
+  /* ===== PROBLEM/SOLUTION ===== */
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .problem-card {
+    background: #FFF5F5; border: 2px solid #FECDD3;
+    border-radius: var(--radius); padding: 36px;
+  }
+  .solution-card {
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    border-radius: var(--radius); padding: 36px; color: var(--white);
+  }
+  .card-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 20px;
+  }
+  .card-icon.red { background: #FEE2E2; }
+  .card-icon.gold { background: rgba(200,151,58,0.2); }
+  .card-title { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+  .problem-card .card-title { color: #DC2626; }
+  .solution-card .card-title { color: var(--gold-light); }
+  .problem-list, .solution-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .problem-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #7F1D1D; }
+  .problem-list li::before { content: "✗"; color: #DC2626; font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+  .solution-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: rgba(255,255,255,0.85); }
+  .solution-list li::before { content: "✓"; color: var(--gold-light); font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+
+  /* ===== SERVICES ===== */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px;
+  }
+  .service-card {
+    background: var(--white); border: 1px solid var(--gray-light);
+    border-radius: var(--radius); padding: 30px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; right: 0; width: 4px; height: 0;
+    background: linear-gradient(180deg, var(--gold), var(--blue-accent));
+    border-radius: 0 var(--radius) var(--radius) 0;
+    transition: height 0.4s ease;
+  }
+  .service-card:hover::before { height: 100%; }
+  .service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: transparent; }
+  .service-num {
+    font-size: 48px; font-weight: 900;
+    color: var(--gray-light); line-height: 1;
+    margin-bottom: 12px; font-family: 'Tajawal', sans-serif;
+  }
+  .service-icon { font-size: 28px; margin-bottom: 12px; }
+  .service-title { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .service-desc { font-size: 14px; color: var(--text-sub); line-height: 1.7; }
+
+  /* ===== STATS ===== */
+  #stats { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px;
+  }
+  .stat-card { text-align: center; padding: 40px 20px; }
+  .stat-num {
+    font-size: clamp(42px, 6vw, 64px); font-weight: 900;
+    color: var(--gold-light); line-height: 1; margin-bottom: 10px;
+    font-family: 'Tajawal', sans-serif;
+  }
+  .stat-label { font-size: 15px; color: rgba(255,255,255,0.7); font-weight: 500; }
+  .stat-divider { width: 1px; background: rgba(255,255,255,0.1); }
+
+  /* ===== PRICING ===== */
+  .pricing-wrapper { max-width: 520px; margin: 0 auto; }
+  .pricing-card {
+    background: var(--white);
+    border: 2px solid var(--gold);
+    border-radius: 24px; padding: 48px 40px;
+    text-align: center; position: relative;
+    box-shadow: 0 20px 70px rgba(200,151,58,0.15);
+  }
+  .pricing-badge {
+    position: absolute; top: -16px; right: 50%; transform: translateX(50%);
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy); padding: 6px 20px; border-radius: 50px;
+    font-size: 13px; font-weight: 800;
+  }
+  .price-amount { font-size: 64px; font-weight: 900; color: var(--navy); line-height: 1; }
+  .price-currency { font-size: 24px; font-weight: 700; color: var(--gold); vertical-align: super; }
+  .price-period { font-size: 15px; color: var(--gray-mid); margin-top: 4px; }
+  .price-features { list-style: none; margin: 32px 0; text-align: right; display: flex; flex-direction: column; gap: 12px; }
+  .price-features li { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--text-main); }
+  .price-features li svg { color: var(--success); flex-shrink: 0; }
+  .price-note { font-size: 13px; color: var(--gray-mid); margin-top: 18px; }
+
+  /* ===== BEFORE/AFTER ===== */
+  .before-after-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; }
+  .ba-card { border-radius: var(--radius); padding: 32px; }
+  .ba-before { background: #FEF2F2; border: 2px dashed #FECDD3; }
+  .ba-after { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); border: 2px solid var(--gold); }
+  .ba-label { font-size: 13px; font-weight: 800; letter-spacing: 1px; margin-bottom: 20px; }
+  .ba-before .ba-label { color: #DC2626; }
+  .ba-after .ba-label { color: var(--gold-light); }
+  .ba-items { display: flex; flex-direction: column; gap: 10px; }
+  .ba-item { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 10px 14px; border-radius: var(--radius-sm); }
+  .ba-before .ba-item { background: rgba(220,38,38,0.08); color: #991B1B; }
+  .ba-after .ba-item { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.9); }
+  .arrow-circle {
+    width: 56px; height: 56px; background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; box-shadow: 0 8px 24px rgba(200,151,58,0.4); flex-shrink: 0;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .testimonial-card {
+    background: var(--white); border: 1px solid var(--gray-light);
+    border-radius: var(--radius); padding: 28px;
+    transition: all 0.3s;
+  }
+  .testimonial-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .stars { color: var(--gold); font-size: 17px; margin-bottom: 14px; letter-spacing: 2px; }
+  .testimonial-text { font-size: 15px; color: var(--text-sub); line-height: 1.8; margin-bottom: 20px; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-weight: 800; font-size: 17px; flex-shrink: 0;
+  }
+  .author-name { font-weight: 700; font-size: 15px; color: var(--navy); }
+  .author-type { font-size: 12px; color: var(--gray-mid); }
+
+  /* ===== ABOUT ===== */
+  #about {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-avatar-wrap { text-align: center; }
+  .about-avatar {
+    width: 180px; height: 180px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px; margin: 0 auto 20px;
+    box-shadow: 0 0 0 6px rgba(200,151,58,0.2), 0 20px 60px rgba(200,151,58,0.3);
+  }
+  .about-name { font-size: 22px; font-weight: 900; color: var(--white); }
+  .about-role { font-size: 14px; color: var(--gold-light); margin-top: 4px; }
+  .about-text { font-size: 16px; color: rgba(255,255,255,0.75); line-height: 1.9; margin-bottom: 24px; }
+  .trust-points { display: flex; flex-direction: column; gap: 12px; }
+  .trust-item { display: flex; gap: 12px; align-items: flex-start; }
+  .trust-icon {
+    width: 36px; height: 36px; background: rgba(200,151,58,0.15);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .trust-content .trust-title { font-size: 14px; font-weight: 700; color: var(--gold-light); }
+  .trust-content .trust-desc { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+  /* ===== CTA FINAL ===== */
+  #cta-final {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    padding: 80px 0; text-align: center;
+  }
+  #cta-final h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 900; color: var(--navy); margin-bottom: 14px; }
+  #cta-final p { font-size: 17px; color: var(--navy-mid); margin-bottom: 36px; opacity: 0.8; }
+  .btn-dark {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--navy); color: var(--white);
+    padding: 18px 38px; border-radius: 50px;
+    font-weight: 800; font-size: 16px; text-decoration: none;
+    transition: all 0.3s; box-shadow: 0 10px 30px rgba(11,31,58,0.3);
+  }
+  .btn-dark:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(11,31,58,0.4); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 28px;
+    font-size: 13px; border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer span { color: var(--gold); }
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .wa-float {
+    position: fixed; bottom: 28px; left: 28px; z-index: 9999;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.45);
+    text-decoration: none; transition: all 0.3s;
+    animation: waFloat 3s ease-in-out infinite;
+  }
+  .wa-float:hover { transform: scale(1.12); box-shadow: 0 14px 40px rgba(37,211,102,0.55); }
+  @keyframes waFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .wa-float svg { width: 30px; height: 30px; fill: white; }
+  .wa-tooltip {
+    position: absolute; left: 70px; white-space: nowrap;
+    background: var(--navy); color: var(--white);
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    border: 1px solid rgba(200,151,58,0.3);
+  }
+  .wa-float:hover .wa-tooltip { opacity: 1; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .problem-grid { grid-template-columns: 1fr; }
+    .before-after-grid { grid-template-columns: 1fr; }
+    .arrow-circle { transform: rotate(90deg); margin: 0 auto; }
+    .about-grid { grid-template-columns: 1fr; }
+    .stat-divider { display: none; }
+    .hero-stats { gap: 24px; }
+    .section { padding: 60px 0; }
+    .pricing-card { padding: 40px 24px; }
+    #hero { padding-top: 110px; padding-bottom: 50px; }
+    .hero-title { font-size: clamp(22px, 7vw, 36px); }
+  }
+  @media (max-width: 480px) {
+    .hero-btns { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-secondary { width: 100%; max-width: 300px; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+      </div>
+      خرائط قوقل للأعمال
+    </a>
+    <a href="https://wa.me/966560083078" class="nav-cta" target="_blank">تواصل الآن</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        خدمة رقم واحد لنشاطك التجاري على قوقل
+      </div>
+      <h1 class="hero-title">
+        خلّ نشاطك يظهر في قوقل<br>
+        و<span>يجيب لك عملاء كل يوم</span>
+      </h1>
+      <p class="hero-sub">
+        معظم المحلات والمتاجر غير موجودة على خرائط قوقل — أو موجودة لكن ناقصة وضعيفة.
+        نحن نصلح هذا ونخليك تظهر قبل منافسيك.
+      </p>
+      <div class="hero-btns">
+        <a href="https://wa.me/966560083078" class="btn-primary" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M5.559 20.222l.386-1.413C4.376 17.382 3.5 15.554 3.5 13.5 3.5 8.806 7.306 5 12 5s8.5 3.806 8.5 8.5S16.694 22 12 22c-1.648 0-3.186-.471-4.49-1.286l-1.951.508z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+          اطلب الخدمة عبر واتساب
+        </a>
+        <a href="#services" class="btn-secondary">
+          شوف تفاصيل الخدمة
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">+80%</div>
+          <div class="hero-stat-label">من العملاء يبحثون على قوقل</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">48h</div>
+          <div class="hero-stat-label">وقت إنجاز الخدمة</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">100%</div>
+          <div class="hero-stat-label">ضمان التسليم</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEM / SOLUTION ===== -->
+<section class="section" id="problem">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="badge">🎯 المشكلة والحل</div>
+      <h2 class="section-title">عملاؤك يبحثون عنك — لكنهم لا يجدونك</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="problem-grid" style="margin-top:50px;">
+      <div class="problem-card reveal">
+        <div class="card-icon red">❌</div>
+        <div class="card-title">الوضع الآن بدون خرائط قوقل</div>
+        <ul class="problem-list">
+          <li>نشاطك غير موجود عند البحث المحلي</li>
+          <li>العملاء يذهبون للمنافس الذي يظهر أمامهم</li>
+          <li>لا صور ولا تقييمات ولا معلومات واضحة</li>
+          <li>تخسر عملاء كل يوم بدون ما تعرف</li>
+          <li>مصداقية ضعيفة مقارنة بالمنافسين</li>
+        </ul>
+      </div>
+      <div class="solution-card reveal reveal-delay-2">
+        <div class="card-icon gold">✅</div>
+        <div class="card-title">الوضع بعد الخدمة</div>
+        <ul class="solution-list">
+          <li>ملف احترافي مكتمل يظهر في البحث المحلي</li>
+          <li>عملاء جدد يتواصلون معك مباشرة من قوقل</li>
+          <li>صور ومعلومات ووصف احترافي يبني الثقة</li>
+          <li>تقييمات وتفاعل يرفع ترتيبك مع الوقت</li>
+          <li>ميزة تنافسية واضحة على المنطقة</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section section-alt" id="services">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="badge">🛠️ تفاصيل الخدمة</div>
+      <h2 class="section-title">كل شيء تحتاجه في خدمة واحدة</h2>
+      <p class="section-sub">نتولى كل خطوة من الصفر حتى الظهور الاحترافي</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="services-grid" style="margin-top:50px;">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">🗺️</div>
+        <div class="service-title">إنشاء الملف من الصفر</div>
+        <div class="service-desc">إنشاء ملف تجاري جديد ومتكامل على منصة Google Business Profile باسم نشاطك.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">02</div>
+        <div class="service-icon">🏷️</div>
+        <div class="service-title">اختيار الفئة الصحيحة</div>
+        <div class="service-desc">اختيار الفئة الرئيسية والفئات الفرعية المناسبة لنشاطك لتحسين ظهورك في نتائج البحث.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">03</div>
+        <div class="service-icon">✍️</div>
+        <div class="service-title">وصف احترافي مقنع</div>
+        <div class="service-desc">كتابة وصف تجاري يشرح خدماتك ويقنع العميل بالتواصل معك فور قراءته.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <div class="service-icon">📸</div>
+        <div class="service-title">إضافة الصور</div>
+        <div class="service-desc">رفع صور الملف الشخصي والغلاف وصور المحل أو المنتجات بالجودة والمقاسات الصحيحة.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">05</div>
+        <div class="service-icon">🕐</div>
+        <div class="service-title">ضبط أوقات العمل</div>
+        <div class="service-desc">إضافة مواعيد الفتح والإغلاق لكل يوم بما فيها الأيام الخاصة والإجازات.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">06</div>
+        <div class="service-icon">🔐</div>
+        <div class="service-title">التحقق من الملكية</div>
+        <div class="service-desc">إتمام عملية Verification الرسمية عبر قوقل لتأكيد ملكية النشاط التجاري.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">07</div>
+        <div class="service-icon">🚀</div>
+        <div class="service-title">تحسين أولي للظهور</div>
+        <div class="service-desc">تطبيق أساسيات تحسين محركات البحث المحلي (Local SEO) لتحسين ظهورك منذ اليوم الأول.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="section" id="stats">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="badge" style="background:rgba(200,151,58,0.15);color:var(--gold-light);border-color:rgba(200,151,58,0.3);">📊 بالأرقام</div>
+      <h2 class="section-title" style="color:var(--white);">لماذا خرائط قوقل ضرورية لنشاطك؟</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="stats-grid" style="margin-top:50px;">
+      <div class="stat-card reveal">
+        <div class="stat-num">87%</div>
+        <div class="stat-label">من المستهلكين يبحثون عن الأعمال المحلية على الإنترنت قبل الزيارة</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-num">5×</div>
+        <div class="stat-label">أكثر زيارات للملفات المكتملة مقارنة بالملفات الناقصة</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-num">76%</div>
+        <div class="stat-label">من الباحثين محلياً يزورون النشاط التجاري في نفس اليوم</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-num">#1</div>
+        <div class="stat-label">قوقل هو المنصة الأولى للبحث المحلي في السعودية</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="section section-alt" id="pricing">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="badge">💰 السعر</div>
+      <h2 class="section-title">استثمار بسيط — عائد مستمر</h2>
+      <p class="section-sub">دفعة واحدة وملفك جاهز يجيب لك عملاء كل يوم</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="pricing-wrapper" style="margin-top:50px;">
+      <div class="pricing-card reveal">
+        <div class="pricing-badge">الأكثر طلبًا ⭐</div>
+        <div style="margin-bottom:8px;color:var(--gray-mid);font-size:15px;">إنشاء وتهيئة ملف قوقل الاحترافي</div>
+        <div>
+          <span class="price-currency">﷼</span>
+          <span class="price-amount">149</span>
+        </div>
+        <div class="price-period">دفعة واحدة فقط — بدون رسوم شهرية</div>
+        <ul class="price-features">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            إنشاء الملف التجاري من الصفر
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            اختيار الفئة وكتابة الوصف الاحترافي
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            إضافة الصور وضبط أوقات العمل
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            التحقق من الملكية (Verification)
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            تحسين أولي للظهور في البحث المحلي
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            دعم فني بعد التسليم لمدة 30 يوم
+          </li>
+        </ul>
+        <a href="https://wa.me/966560083078?text=أريد%20الاستفسار%20عن%20خدمة%20إنشاء%20ملف%20قوقل" class="btn-primary" target="_blank" style="width:100%;justify-content:center;display:flex;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M5.559 20.222l.386-1.413C4.376 17.382 3.5 15.554 3.5 13.5 3.5 8.806 7.306 5 12 5s8.5 3.806 8.5 8.5S16.694 22 12 22c-1.648 0-3.186-.471-4.49-1.286l-1.951.508z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+          احجز الخدمة الآن
+        </a>
+        <p class="price-note">💬 لديك نشاط خاص؟ تواصل معنا للحصول على عرض مخصص</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BEFORE / AFTER ===== -->
+<section class="section" id="case-study">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="badge">🔄 قبل وبعد</div>
+      <h2 class="section-title">نتيجة حقيقية لأحد عملائنا</h2>
+      <p class="section-sub">محل غسيل سيارات في جدة — قبل وبعد الخدمة</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="before-after-grid" style="margin-top:50px;">
+      <div class="ba-card ba-before reveal">
+        <div class="ba-label">⚠️ قبل الخدمة</div>
+        <div class="ba-items">
+          <div class="ba-item">❌ لا يوجد ملف على قوقل</div>
+          <div class="ba-item">❌ لا صور ولا معلومات</div>
+          <div class="ba-item">❌ لا يظهر عند البحث المحلي</div>
+          <div class="ba-item">❌ صفر تقييمات</div>
+          <div class="ba-item">❌ العملاء لا يجدونه</div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1" style="display:flex;justify-content:center;">
+        <div class="arrow-circle">←</div>
+      </div>
+      <div class="ba-card ba-after reveal reveal-delay-2">
+        <div class="ba-label">✅ بعد الخدمة</div>
+        <div class="ba-items">
+          <div class="ba-item">✓ ملف مكتمل 100% على قوقل</div>
+          <div class="ba-item">✓ 12 صورة احترافية للمحل</div>
+          <div class="ba-item">✓ يظهر في أول نتائج البحث المحلي</div>
+          <div class="ba-item">✓ بدأ يتلقى مكالمات عضوية</div>
+          <div class="ba-item">✓ 8 تقييمات خلال أول شهر</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section section-alt" id="testimonials">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="badge">⭐ آراء العملاء</div>
+      <h2 class="section-title">ماذا يقول أصحاب الأعمال؟</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="testimonials-grid" style="margin-top:50px;">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"ما كان محلي موجود على قوقل أصلاً. بعد الخدمة صار يظهر وجاني بعض الاتصالات من ناس ما يعرفوني. الشغل كان سريع ومرتب."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">خ</div>
+          <div>
+            <div class="author-name">خالد العتيبي</div>
+            <div class="author-type">صاحب ورشة سيارات — الرياض</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"كنت مشكّك في الفايدة بصراحة، بس بعد الخدمة صار الملف مكتمل وبدأت أشوف بعض النتائج. الخدمة بسعرها كويسة."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">م</div>
+          <div>
+            <div class="author-name">محمد القحطاني</div>
+            <div class="author-type">صاحب مطعم — جدة</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"الخدمة خلصت بسرعة والملف طلع نظيف ومرتب. سهّل علي أشارك الصالون مع الزبونات."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ن</div>
+          <div>
+            <div class="author-name">نورة السالم</div>
+            <div class="author-type">صاحبة صالون — الدمام</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"المنافسين كانوا يظهرون قبلي وأنا ما كنت موجود على قوقل. دحين صار عندي ملف زيّهم على الأقل."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ع</div>
+          <div>
+            <div class="author-name">عبدالله الزهراني</div>
+            <div class="author-type">صاحب مغسلة ملابس — مكة</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"التعامل كان واضح من الأول. سلّمني الملف وشرح لي وين أتابع الأشياء. ما فيه تعقيد."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ف</div>
+          <div>
+            <div class="author-name">فيصل الدوسري</div>
+            <div class="author-type">صاحب بقالة — القطيف</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-avatar-wrap reveal">
+        <div class="about-avatar">👤</div>
+        <div class="about-name">محمد — مقدم الخدمة</div>
+        <div class="about-role">متخصص في Google Business Profile</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="badge" style="background:rgba(200,151,58,0.15);color:var(--gold-light);border-color:rgba(200,151,58,0.3);">👤 عن مقدم الخدمة</div>
+        <h2 class="section-title" style="color:var(--white);">لماذا أنا الخيار الصح لنشاطك؟</h2>
+        <p class="about-text">
+          أنا متخصص في تهيئة الأعمال التجارية على خرائط قوقل، وأساعد أصحاب المحلات والمتاجر على الظهور أمام العملاء المناسبين في وقتهم المناسب. عملت مع أنواع مختلفة من الأعمال وأعرف كيف أجعل ملفك يبرز بين المنافسين.
+        </p>
+        <div class="trust-points">
+          <div class="trust-item">
+            <div class="trust-icon">🎯</div>
+            <div class="trust-content">
+              <div class="trust-title">متخصص وليس عام</div>
+              <div class="trust-desc">أركز على خرائط قوقل فقط، وهذا يعني نتائج أفضل لك</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">⚡</div>
+            <div class="trust-content">
+              <div class="trust-title">تسليم في 48 ساعة</div>
+              <div class="trust-desc">لا تأخير ولا وعود فارغة — ملفك جاهز خلال يومين</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🤝</div>
+            <div class="trust-content">
+              <div class="trust-title">شفافية كاملة</div>
+              <div class="trust-desc">تتابع كل خطوة وتحصل على ملكية كاملة للحساب</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">💬</div>
+            <div class="trust-content">
+              <div class="trust-title">دعم ما بعد التسليم</div>
+              <div class="trust-desc">أنا معك لمدة 30 يوم بعد التسليم لأي استفسار أو تعديل</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section id="cta-final">
+  <div class="container">
+    <div class="reveal">
+      <h2>جاهز تبدأ تجيب عملاء من قوقل؟</h2>
+      <p>تواصل الآن وملفك يكون جاهز خلال 48 ساعة</p>
+      <a href="https://wa.me/966560083078?text=أريد%20إنشاء%20ملف%20قوقل%20لنشاطي%20التجاري" class="btn-dark" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M5.559 20.222l.386-1.413C4.376 17.382 3.5 15.554 3.5 13.5 3.5 8.806 7.306 5 12 5s8.5 3.806 8.5 8.5S16.694 22 12 22c-1.648 0-3.186-.471-4.49-1.286l-1.951.508z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+        تواصل عبر واتساب الآن
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>جميع الحقوق محفوظة © 2025 — <span>خرائط قوقل للأعمال</span></p>
+</footer>
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<a href="https://wa.me/966560083078?text=أريد%20الاستفسار%20عن%20الخدمة" class="wa-float" target="_blank">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span class="wa-tooltip">تواصل عبر واتساب</span>
+</a>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // ===== SCROLL REVEAL =====
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealElements.forEach(el => observer.observe(el));
+
+  // ===== NAVBAR SCROLL EFFECT =====
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.padding = '10px 0';
+      nav.style.boxShadow = '0 4px 30px rgba(11,31,58,0.3)';
+    } else {
+      nav.style.padding = '16px 0';
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // ===== COUNTER ANIMATION =====
+  function animateCounter(el, target, suffix = '') {
+    let current = 0;
+    const increment = target / 60;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      el.textContent = Math.round(current) + suffix;
+    }, 25);
+  }
+
+  const statsSection = document.querySelector('#stats');
+  let statsAnimated = false;
+  const statsObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !statsAnimated) {
+      statsAnimated = true;
+      const nums = document.querySelectorAll('.stat-num');
+      const targets = [87, 5, 76, 1];
+      const suffixes = ['%', '×', '%', '#'];
+      nums.forEach((num, i) => {
+        if (i === 3) { num.textContent = '#1'; return; }
+        animateCounter(num, targets[i], suffixes[i]);
+      });
+    }
+  }, { threshold: 0.3 });
+  statsObserver.observe(statsSection);
+
+  // ===== SMOOTH ANCHOR SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
